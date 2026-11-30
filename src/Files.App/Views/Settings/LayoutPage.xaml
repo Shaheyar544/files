@@ -180,6 +180,73 @@
 					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=DateCreatedColumn}">
 						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=DateCreatedColumn}" IsOn="{x:Bind ViewModel.ShowDateCreatedColumn, Mode=TwoWay}" />
 					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=DeliveryDateColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=DeliveryDateColumn}" IsOn="{x:Bind ViewModel.ShowDeliveryDateColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=ReturnDateColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=ReturnDateColumn}" IsOn="{x:Bind ViewModel.ShowReturnDateColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=AccountBalanceColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=AccountBalanceColumn}" IsOn="{x:Bind ViewModel.ShowAccountBalanceColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=ExpectedRrDateColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=ExpectedRrDateColumn}" IsOn="{x:Bind ViewModel.ShowExpectedRrDateColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=AccountStatusColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=AccountStatusColumn}" IsOn="{x:Bind ViewModel.ShowAccountStatusColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=CountryColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=CountryColumn}" IsOn="{x:Bind ViewModel.ShowCountryColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=EmailColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=EmailColumn}" IsOn="{x:Bind ViewModel.ShowEmailColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=PasswordColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=PasswordColumn}" IsOn="{x:Bind ViewModel.ShowPasswordColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=MasterRecoveryEmailColumn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=MasterRecoveryEmailColumn}" IsOn="{x:Bind ViewModel.ShowMasterRecoveryEmailColumn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=HighlightUpcomingAmazonReturn}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=HighlightUpcomingAmazonReturn}" IsOn="{x:Bind ViewModel.HighlightUpcomingAmazonReturn, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+				</wctcontrols:SettingsExpander.Items>
+			</wctcontrols:SettingsExpander>
+
+			<!--  Google Sheets Sync  -->
+			<wctcontrols:SettingsExpander
+				Header="{helpers:ResourceString Name=AmazonSheetSync}"
+				IsExpanded="True">
+				<wctcontrols:SettingsExpander.HeaderIcon>
+					<FontIcon Glyph="&#xE895;" />
+				</wctcontrols:SettingsExpander.HeaderIcon>
+				<wctcontrols:SettingsExpander.Items>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=AmazonSheetWebhookUrl}">
+						<TextBox
+							MinWidth="320"
+							PlaceholderText="https://script.google.com/macros/s/.../exec"
+							Text="{x:Bind ViewModel.AmazonSheetWebhookUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=AmazonSheetSecret}">
+						<TextBox
+							MinWidth="220"
+							PlaceholderText="Optional"
+							Text="{x:Bind ViewModel.AmazonSheetSecret, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=AmazonSheetAutoSync}">
+						<ToggleSwitch AutomationProperties.Name="{helpers:ResourceString Name=AmazonSheetAutoSync}" IsOn="{x:Bind ViewModel.AmazonSheetAutoSync, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
+					<wctcontrols:SettingsCard Description="{x:Bind ViewModel.AmazonSyncStatusMessage, Mode=OneWay}" Header="{helpers:ResourceString Name=SyncGoogleSheetNow}">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<Button
+								Command="{x:Bind ViewModel.SyncAmazonSheetNowCommand}"
+								Content="{helpers:ResourceString Name=SyncGoogleSheetNow}"
+								Style="{StaticResource AccentButtonStyle}" />
+							<Button
+								Command="{x:Bind ViewModel.PullAmazonSheetCommand}"
+								Content="{helpers:ResourceString Name=PullFromGoogleSheet}" />
+						</StackPanel>
+					</wctcontrols:SettingsCard>
 				</wctcontrols:SettingsExpander.Items>
 			</wctcontrols:SettingsExpander>
 

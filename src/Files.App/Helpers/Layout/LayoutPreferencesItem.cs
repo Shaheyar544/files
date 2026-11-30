@@ -75,6 +75,15 @@ namespace Files.App.Helpers
 			ColumnsViewModel.PathColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowPathColumn;
 			ColumnsViewModel.OriginalPathColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowOriginalPathColumn;
 			ColumnsViewModel.StatusColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowSyncStatusColumn;
+			ColumnsViewModel.DeliveryDateColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn;
+			ColumnsViewModel.ReturnDateColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowReturnDateColumn;
+			ColumnsViewModel.ExpectedRrDateColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn;
+			ColumnsViewModel.AccountBalanceColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn;
+			ColumnsViewModel.AccountStatusColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn;
+			ColumnsViewModel.CountryColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowCountryColumn;
+			ColumnsViewModel.EmailColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowEmailColumn;
+			ColumnsViewModel.PasswordColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowPasswordColumn;
+			ColumnsViewModel.MasterRecoveryEmailColumn.UserCollapsed = !UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn;
 
 			ColumnsViewModel.NameColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.NameColumnWidth;
 			ColumnsViewModel.DateModifiedColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.DateModifiedColumnWidth;
@@ -91,6 +100,15 @@ namespace Files.App.Helpers
 			ColumnsViewModel.PathColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.PathColumnWidth;
 			ColumnsViewModel.OriginalPathColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.OriginalPathColumnWidth;
 			ColumnsViewModel.StatusColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.SyncStatusColumnWidth;
+			ColumnsViewModel.DeliveryDateColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.DeliveryDateColumnWidth;
+			ColumnsViewModel.ReturnDateColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.ReturnDateColumnWidth;
+			ColumnsViewModel.ExpectedRrDateColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.ExpectedRrDateColumnWidth;
+			ColumnsViewModel.AccountBalanceColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.AccountBalanceColumnWidth;
+			ColumnsViewModel.AccountStatusColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.AccountStatusColumnWidth;
+			ColumnsViewModel.CountryColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.CountryColumnWidth;
+			ColumnsViewModel.EmailColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.EmailColumnWidth;
+			ColumnsViewModel.PasswordColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.PasswordColumnWidth;
+			ColumnsViewModel.MasterRecoveryEmailColumn.UserLengthPixels = UserSettingsService.LayoutSettingsService.MasterRecoveryEmailColumnWidth;
 
 			ColumnsViewModel.ColumnOrder = [.. UserSettingsService.LayoutSettingsService.ColumnOrder ?? []];
 			foreach (var entry in UserSettingsService.LayoutSettingsService.DefaultPropertyColumns ?? [])

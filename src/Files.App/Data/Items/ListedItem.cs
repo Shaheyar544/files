@@ -7,6 +7,7 @@ using FluentFTP;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using Windows.Storage;
@@ -26,6 +27,9 @@ namespace Files.App.Utils
 		protected static readonly IFileTagsSettingsService fileTagsSettingsService = Ioc.Default.GetRequiredService<IFileTagsSettingsService>();
 
 		protected static readonly IDateTimeFormatter dateTimeFormatter = Ioc.Default.GetRequiredService<IDateTimeFormatter>();
+
+		private static readonly Lazy<IAmazonAccountMetadataService> amazonMetadataService =
+			new(() => Ioc.Default.GetRequiredService<IAmazonAccountMetadataService>());
 
 		public bool IsHiddenItem { get; set; } = false;
 
@@ -528,6 +532,263 @@ namespace Files.App.Utils
 		public void UpdateContainsFilesFolders()
 		{
 			ContainsFilesOrFolders = FolderHelpers.CheckForFilesFolders(this.GetRequiredPath());
+		}
+
+		private DateTimeOffset? amazonDeliveryDate;
+		public DateTimeOffset? AmazonDeliveryDate
+		{
+			get => amazonDeliveryDate;
+			set
+			{
+				if (SetProperty(ref amazonDeliveryDate, value))
+				{
+					OnPropertyChanged(nameof(AmazonDeliveryDateText));
+					OnPropertyChanged(nameof(HasAmazonDeliveryDate));
+				}
+			}
+		}
+
+		public bool HasAmazonDeliveryDate => amazonDeliveryDate is not null;
+
+		public string AmazonDeliveryDateText
+			=> amazonDeliveryDate?.ToString("dd MMM yyyy", CultureInfo.CurrentCulture) ?? string.Empty;
+
+		private DateTimeOffset? amazonReturnDate;
+		public DateTimeOffset? AmazonReturnDate
+		{
+			get => amazonReturnDate;
+			set
+			{
+				if (SetProperty(ref amazonReturnDate, value))
+				{
+					OnPropertyChanged(nameof(AmazonReturnDateText));
+					OnPropertyChanged(nameof(HasAmazonReturnDate));
+					OnPropertyChanged(nameof(AmazonExpectedRrDate));
+					OnPropertyChanged(nameof(AmazonExpectedRrDateText));
+					OnPropertyChanged(nameof(HasAmazonExpectedRrDate));
+					OnPropertyChanged(nameof(AmazonExpectedRrUrgency));
+					RaiseAmazonReturnHighlightChanged();
+				}
+			}
+		}
+
+		public bool HasAmazonReturnDate => amazonReturnDate is not null;
+
+		public string AmazonReturnDateText
+			=> amazonReturnDate?.ToString("dd MMM yyyy", CultureInfo.CurrentCulture) ?? string.Empty;
+
+		public DateTimeOffset? AmazonExpectedRrDate
+			=> amazonReturnDate?.AddDays(30);
+
+		public bool HasAmazonExpectedRrDate => amazonReturnDate is not null;
+
+		public string AmazonExpectedRrDateText
+		{
+			get
+			{
+				if (AmazonExpectedRrDate is not { } rrDate)
+					return string.Empty;
+
+				var daysLeft = (rrDate.Date - DateTimeOffset.Now.Date).Days;
+				var dateText = rrDate.ToString("dd MMM yyyy", CultureInfo.CurrentCulture);
+				return daysLeft switch
+				{
+					> 0 => $"{dateText} ({daysLeft}d left)",
+					0 => $"{dateText} (Today)",
+					_ => $"{dateText} ({-daysLeft}d ago)",
+				};
+			}
+		}
+
+		public AmazonReturnUrgency AmazonExpectedRrUrgency
+		{
+			get
+			{
+				if (AmazonExpectedRrDate is not { } rrDate)
+					return AmazonReturnUrgency.None;
+
+				var daysLeft = (rrDate.Date - DateTimeOffset.Now.Date).Days;
+				if (daysLeft <= 0)
+					return AmazonReturnUrgency.Overdue;
+
+				return daysLeft <= UserSettingsService.LayoutSettingsService.AmazonReturnHighlightDays
+					? AmazonReturnUrgency.Upcoming
+					: AmazonReturnUrgency.None;
+			}
+		}
+
+		private decimal? amazonAccountBalance;
+		public decimal? AmazonAccountBalance
+		{
+			get => amazonAccountBalance;
+			set
+			{
+				if (SetProperty(ref amazonAccountBalance, value))
+				{
+					OnPropertyChanged(nameof(AmazonAccountBalanceText));
+					OnPropertyChanged(nameof(HasAmazonAccountBalance));
+				}
+			}
+		}
+
+		public bool HasAmazonAccountBalance => amazonAccountBalance is not null;
+
+		public string AmazonAccountBalanceText
+			=> amazonAccountBalance?.ToString("N2", CultureInfo.CurrentCulture) ?? string.Empty;
+
+		private string? amazonAccountStatus;
+		public string? AmazonAccountStatus
+		{
+			get => amazonAccountStatus;
+			set
+			{
+				if (SetProperty(ref amazonAccountStatus, value))
+				{
+					OnPropertyChanged(nameof(AmazonAccountStatusText));
+					OnPropertyChanged(nameof(HasAmazonAccountStatus));
+				}
+			}
+		}
+
+		public bool HasAmazonAccountStatus => !string.IsNullOrWhiteSpace(amazonAccountStatus);
+
+		public string AmazonAccountStatusText => amazonAccountStatus ?? string.Empty;
+
+		private string? amazonCountry;
+		public string? AmazonCountry
+		{
+			get => amazonCountry;
+			set
+			{
+				if (SetProperty(ref amazonCountry, value))
+				{
+					OnPropertyChanged(nameof(AmazonCountryText));
+					OnPropertyChanged(nameof(HasAmazonCountry));
+				}
+			}
+		}
+
+		public bool HasAmazonCountry => !string.IsNullOrWhiteSpace(amazonCountry);
+
+		public string AmazonCountryText => amazonCountry ?? string.Empty;
+
+		private string? amazonEmail;
+		public string? AmazonEmail
+		{
+			get => amazonEmail;
+			set
+			{
+				if (SetProperty(ref amazonEmail, value))
+				{
+					OnPropertyChanged(nameof(AmazonEmailText));
+					OnPropertyChanged(nameof(HasAmazonEmail));
+				}
+			}
+		}
+
+		public bool HasAmazonEmail => !string.IsNullOrWhiteSpace(amazonEmail);
+
+		public string AmazonEmailText => amazonEmail ?? string.Empty;
+
+		private string? amazonPassword;
+		public string? AmazonPassword
+		{
+			get => amazonPassword;
+			set
+			{
+				if (SetProperty(ref amazonPassword, value))
+				{
+					OnPropertyChanged(nameof(AmazonPasswordText));
+					OnPropertyChanged(nameof(HasAmazonPassword));
+				}
+			}
+		}
+
+		public bool HasAmazonPassword => !string.IsNullOrEmpty(amazonPassword);
+
+		public string AmazonPasswordText => amazonPassword ?? string.Empty;
+
+		private string? amazonMasterRecoveryEmail;
+		public string? AmazonMasterRecoveryEmail
+		{
+			get => amazonMasterRecoveryEmail;
+			set
+			{
+				if (SetProperty(ref amazonMasterRecoveryEmail, value))
+				{
+					OnPropertyChanged(nameof(AmazonMasterRecoveryEmailText));
+					OnPropertyChanged(nameof(HasAmazonMasterRecoveryEmail));
+				}
+			}
+		}
+
+		public bool HasAmazonMasterRecoveryEmail => !string.IsNullOrWhiteSpace(amazonMasterRecoveryEmail);
+
+		public string AmazonMasterRecoveryEmailText => amazonMasterRecoveryEmail ?? string.Empty;
+
+		public AmazonReturnUrgency AmazonReturnUrgency
+		{
+			get
+			{
+				if (amazonReturnDate is null || !UserSettingsService.LayoutSettingsService.HighlightUpcomingAmazonReturn)
+					return AmazonReturnUrgency.None;
+
+				return AmazonReturnUrgency.Overdue;
+			}
+		}
+
+		public bool IsAmazonReturnUpcoming => AmazonReturnUrgency == AmazonReturnUrgency.Upcoming;
+
+		public bool IsAmazonReturnOverdue => AmazonReturnUrgency == AmazonReturnUrgency.Overdue;
+
+		public bool IsAmazonReturnNormal => AmazonReturnUrgency == AmazonReturnUrgency.None;
+
+		public void RefreshAmazonReturnHighlight()
+		{
+			OnPropertyChanged(nameof(AmazonExpectedRrDateText));
+			OnPropertyChanged(nameof(AmazonExpectedRrUrgency));
+			RaiseAmazonReturnHighlightChanged();
+		}
+
+		public AmazonAccountMetadata ToAmazonMetadata() => new()
+		{
+			Path = ItemPath ?? string.Empty,
+			Frn = FileFRN,
+			DeliveryDate = AmazonDeliveryDate,
+			ReturnDate = AmazonReturnDate,
+			AccountBalance = AmazonAccountBalance,
+			AccountStatus = AmazonAccountStatus,
+			Country = AmazonCountry,
+			Email = AmazonEmail,
+			Password = AmazonPassword,
+			MasterRecoveryEmail = AmazonMasterRecoveryEmail,
+		};
+
+		public void SetAmazonMetadata(AmazonAccountMetadata? metadata)
+		{
+			AmazonDeliveryDate = metadata?.DeliveryDate;
+			AmazonReturnDate = metadata?.ReturnDate;
+			AmazonAccountBalance = metadata?.AccountBalance;
+			AmazonAccountStatus = metadata?.AccountStatus;
+			AmazonCountry = metadata?.Country;
+			AmazonEmail = metadata?.Email;
+			AmazonPassword = metadata?.Password;
+			AmazonMasterRecoveryEmail = metadata?.MasterRecoveryEmail;
+		}
+
+		public void SaveAmazonMetadata(AmazonAccountMetadata values)
+		{
+			SetAmazonMetadata(values);
+			if (!string.IsNullOrEmpty(ItemPath))
+				amazonMetadataService.Value.SetMetadata(ItemPath, FileFRN, values);
+		}
+
+		private void RaiseAmazonReturnHighlightChanged()
+		{
+			OnPropertyChanged(nameof(AmazonReturnUrgency));
+			OnPropertyChanged(nameof(IsAmazonReturnUpcoming));
+			OnPropertyChanged(nameof(IsAmazonReturnOverdue));
+			OnPropertyChanged(nameof(IsAmazonReturnNormal));
 		}
 	}
 

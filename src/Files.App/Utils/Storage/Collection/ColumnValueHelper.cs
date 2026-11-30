@@ -23,6 +23,15 @@ namespace Files.App.Utils.Storage
 			return columnId switch
 			{
 				DetailsLayoutColumnIds.Name => item.Name,
+				DetailsLayoutColumnIds.DeliveryDate => item.AmazonDeliveryDate,
+				DetailsLayoutColumnIds.ReturnDate => item.AmazonReturnDate,
+				DetailsLayoutColumnIds.ExpectedRrDate => item.AmazonExpectedRrDate,
+				DetailsLayoutColumnIds.AccountBalance => item.AmazonAccountBalance,
+				DetailsLayoutColumnIds.AccountStatus => item.AmazonAccountStatus,
+				DetailsLayoutColumnIds.Country => item.AmazonCountry,
+				DetailsLayoutColumnIds.Email => item.AmazonEmail,
+				DetailsLayoutColumnIds.Password => item.AmazonPassword,
+				DetailsLayoutColumnIds.MasterRecoveryEmail => item.AmazonMasterRecoveryEmail,
 				DetailsLayoutColumnIds.DateModified => item.ItemDateModifiedReal,
 				DetailsLayoutColumnIds.DateCreated => item.ItemDateCreatedReal,
 				DetailsLayoutColumnIds.ItemType => item.ItemType,
@@ -49,7 +58,20 @@ namespace Files.App.Utils.Storage
 			if (DetailsLayoutColumnDefinitions.Get(columnId)?.GetText is { } getText)
 				return getText(item);
 
-			return columnId == DetailsLayoutColumnIds.Size ? item.FileSize : GetValue(item, columnId)?.ToString();
+			return columnId switch
+			{
+				DetailsLayoutColumnIds.Size => item.FileSize,
+				DetailsLayoutColumnIds.DeliveryDate => item.AmazonDeliveryDateText,
+				DetailsLayoutColumnIds.ReturnDate => item.AmazonReturnDateText,
+				DetailsLayoutColumnIds.ExpectedRrDate => item.AmazonExpectedRrDateText,
+				DetailsLayoutColumnIds.AccountBalance => item.AmazonAccountBalanceText,
+				DetailsLayoutColumnIds.AccountStatus => item.AmazonAccountStatusText,
+				DetailsLayoutColumnIds.Country => item.AmazonCountryText,
+				DetailsLayoutColumnIds.Email => item.AmazonEmailText,
+				DetailsLayoutColumnIds.Password => item.AmazonPasswordText,
+				DetailsLayoutColumnIds.MasterRecoveryEmail => item.AmazonMasterRecoveryEmailText,
+				_ => GetValue(item, columnId)?.ToString(),
+			};
 		}
 
 		public static bool IsEmpty(object? value)

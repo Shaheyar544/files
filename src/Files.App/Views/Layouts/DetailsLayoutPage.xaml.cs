@@ -258,6 +258,8 @@ namespace Files.App.Views.Layouts
 			RootGrid_SizeChanged(null, null);
 
 			SetItemContainerStyle();
+			StartAmazonCounterTimer();
+			SubscribeAmazonSyncEvents();
 		}
 
 		protected override void OnNavigatingFrom(NavigatingCancelEventArgs e)
@@ -274,6 +276,9 @@ namespace Files.App.Views.Layouts
 			UserSettingsService.LayoutSettingsService.PropertyChanged -= LayoutSettingsService_PropertyChanged;
 			FileList.Items.VectorChanged -= FileListItems_VectorChanged;
 			_autoFitColumnsTimer?.Stop();
+			StopAmazonCounterTimer();
+			UnsubscribeAmazonSyncEvents();
+			CancelActiveAmazonEdit();
 		}
 
 		public override void Dispose()
@@ -293,6 +298,9 @@ namespace Files.App.Views.Layouts
 			UserSettingsService.LayoutSettingsService.PropertyChanged -= LayoutSettingsService_PropertyChanged;
 			FileList.Items.VectorChanged -= FileListItems_VectorChanged;
 			_autoFitColumnsTimer?.Stop();
+			StopAmazonCounterTimer();
+			UnsubscribeAmazonSyncEvents();
+			CancelActiveAmazonEdit();
 			base.Dispose();
 		}
 
@@ -342,9 +350,41 @@ namespace Files.App.Views.Layouts
 						case nameof(ILayoutSettingsService.ShowDateColumn):
 							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.DateModified).UserCollapsed = !settings.ShowDateColumn;
 							break;
+						case nameof(ILayoutSettingsService.ShowDeliveryDateColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.DeliveryDate).UserCollapsed = !settings.ShowDeliveryDateColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowReturnDateColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.ReturnDate).UserCollapsed = !settings.ShowReturnDateColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowAccountBalanceColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.AccountBalance).UserCollapsed = !settings.ShowAccountBalanceColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowExpectedRrDateColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.ExpectedRrDate).UserCollapsed = !settings.ShowExpectedRrDateColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowAccountStatusColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.AccountStatus).UserCollapsed = !settings.ShowAccountStatusColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowCountryColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.Country).UserCollapsed = !settings.ShowCountryColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowEmailColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.Email).UserCollapsed = !settings.ShowEmailColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowPasswordColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.Password).UserCollapsed = !settings.ShowPasswordColumn;
+							break;
+						case nameof(ILayoutSettingsService.ShowMasterRecoveryEmailColumn):
+							ColumnsViewModel.GetColumn(DetailsLayoutColumnIds.MasterRecoveryEmail).UserCollapsed = !settings.ShowMasterRecoveryEmailColumn;
+							break;
+						case nameof(ILayoutSettingsService.HighlightUpcomingAmazonReturn):
+							RefreshVisibleAmazonBadges();
+							break;
 					}
 				}
 			}
+			if (e.PropertyName == nameof(ILayoutSettingsService.HighlightUpcomingAmazonReturn))
+				RefreshVisibleAmazonBadges();
 		}
 
 		/// <summary>
@@ -535,7 +575,7 @@ namespace Files.App.Views.Layouts
 		[DynamicWindowsRuntimeCast(typeof(ListViewItem))]
 		protected override async void FileList_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
 		{
-			if (ParentShellPageInstance is null || IsRenamingItem)
+			if (ParentShellPageInstance is null || IsRenamingItem || _activeAmazonEdit is not null)
 				return;
 
 			var ctrlPressed = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control).HasFlag(CoreVirtualKeyStates.Down);
@@ -663,6 +703,9 @@ namespace Files.App.Views.Layouts
 		[DynamicWindowsRuntimeCast(typeof(TextBlock))]
 		private async void FileList_ItemTapped(object sender, TappedRoutedEventArgs e)
 		{
+			if (_activeAmazonEdit is not null)
+				CommitActiveAmazonEdit();
+
 			var clickedItem = e.OriginalSource as FrameworkElement;
 			var ctrlPressed = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control).HasFlag(CoreVirtualKeyStates.Down);
 			var shiftPressed = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift).HasFlag(CoreVirtualKeyStates.Down);
@@ -1019,6 +1062,15 @@ namespace Files.App.Views.Layouts
 			string? columnIdFromName = element.Name switch
 			{
 				"ItemName" => DetailsLayoutColumnIds.Name,
+				"DeliveryDateTextBlock" => DetailsLayoutColumnIds.DeliveryDate,
+				"ReturnDateTextBlock" => DetailsLayoutColumnIds.ReturnDate,
+				"ExpectedRrDateTextBlock" => DetailsLayoutColumnIds.ExpectedRrDate,
+				"AccountBalanceTextBlock" => DetailsLayoutColumnIds.AccountBalance,
+				"AccountStatusTextBlock" => DetailsLayoutColumnIds.AccountStatus,
+				"CountryTextBlock" => DetailsLayoutColumnIds.Country,
+				"EmailTextBlock" => DetailsLayoutColumnIds.Email,
+				"PasswordTextBlock" => DetailsLayoutColumnIds.Password,
+				"MasterRecoveryEmailTextBlock" => DetailsLayoutColumnIds.MasterRecoveryEmail,
 				"ItemTagGrid" => DetailsLayoutColumnIds.Tag,
 				"ItemSizeTextBlock" => DetailsLayoutColumnIds.Size,
 				_ => element is TextBlock ? DetailsLayoutColumnExtensions.GetId(element) : null,
@@ -1638,8 +1690,12 @@ namespace Files.App.Views.Layouts
 
 			base.FileList_ContainerContentChanging(sender, args);
 			if (args.InRecycleQueue)
+			{
+				ResetContainerAmazonCells(args.ItemContainer, null);
 				return;
+			}
 
+			ResetContainerAmazonCells(args.ItemContainer, args.Item as ListedItem);
 			SetCheckboxSelectionState(args.Item, args.ItemContainer as ListViewItem);
 
 			selectionCheckbox.PointerEntered += SelectionCheckbox_PointerEntered;

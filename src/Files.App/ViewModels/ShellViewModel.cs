@@ -48,6 +48,8 @@ namespace Files.App.ViewModels
 		private readonly AsyncManualResetEvent gitChangedEvent;
 		private readonly DispatcherQueue dispatcherQueue;
 		private readonly string folderTypeTextLocalized = Strings.Folder.GetLocalizedResource();
+		private static readonly Lazy<IAmazonAccountMetadataService> amazonMetadataService =
+			new(() => Ioc.Default.GetRequiredService<IAmazonAccountMetadataService>());
 
 		private Task? aProcessQueueAction;
 		private Task? gitProcessQueueAction;
@@ -1157,6 +1159,9 @@ namespace Files.App.ViewModels
 							FilesAndFolders.BeginBulkOperation();
 							try
 							{
+								foreach (var item in displayedFilesAndFolders)
+									amazonMetadataService.Value.ApplyToItem(item);
+
 								FilesAndFolders.Clear();
 								FilesAndFolders.AddRange(displayedFilesAndFolders);
 								FoldersCount = displayedFoldersCount;
@@ -1229,6 +1234,8 @@ namespace Files.App.ViewModels
 					folderSettings.SortDirectoriesAlongsideFiles, folderSettings.SortFilesFirst, folderSettings.DirectorySortPropertyId));
 			}
 
+			await ApplyAmazonMetadataAsync(filesAndFolders.ToList());
+
 			await LoadColumnValuesAsync(
 				folderSettings.DirectoryGroupOption == GroupOption.Property ? folderSettings.DirectoryGroupPropertyId : null,
 				folderSettings.DirectorySortOption == SortOption.Property ? folderSettings.DirectorySortPropertyId : null);
@@ -1264,6 +1271,31 @@ namespace Files.App.ViewModels
 			await Task.WhenAll(
 				ShellPropertyValueLoader.LoadAsync(items, propertyIds, token),
 				LoadGitPropertiesAsync(items.OfType<IGitItem>().ToArray(), gitProperties, token));
+		}
+
+		private Task ApplyAmazonMetadataAsync(IReadOnlyList<ListedItem> items)
+		{
+			if (items.Count == 0)
+				return Task.CompletedTask;
+
+			var service = amazonMetadataService.Value;
+			var updates = new List<(ListedItem Item, AmazonAccountMetadata? Metadata)>(items.Count);
+			foreach (var item in items)
+			{
+				if (string.IsNullOrEmpty(item.ItemPath))
+					continue;
+
+				updates.Add((item, service.GetMetadata(item.ItemPath, item.FileFRN)));
+			}
+
+			if (updates.Count == 0)
+				return Task.CompletedTask;
+
+			return dispatcherQueue.EnqueueOrInvokeAsync(() =>
+			{
+				foreach (var (item, metadata) in updates)
+					item.SetAmazonMetadata(metadata);
+			});
 		}
 
 		private void OrderGroups(CancellationToken token = default)
@@ -1785,6 +1817,7 @@ namespace Files.App.ViewModels
 									item.SyncStatusUI = syncStatusUI;
 									item.FileFRN = fileFRN;
 									item.FileTags = fileTag;
+									amazonMetadataService.Value.ApplyToItem(item);
 									item.IsElevationRequired = isElevationRequired;
 									item.ImageDimensions = properties?["System.Image.Dimensions"]?.ToString() ?? string.Empty;
 									item.FileVersion = properties?["System.FileVersion"]?.ToString() ?? string.Empty;
@@ -1858,6 +1891,7 @@ namespace Files.App.ViewModels
 									item.SyncStatusUI = CloudDriveSyncStatusUI.FromCloudDriveSyncStatus(syncStatus);
 									item.FileFRN = fileFRN;
 									item.FileTags = fileTag;
+									amazonMetadataService.Value.ApplyToItem(item);
 
 									if (extraProperties is not null)
 									{
@@ -3280,6 +3314,8 @@ namespace Files.App.ViewModels
 												renamed.ItemNameRaw = Path.GetFileName(newPath);
 												if (renamed.PrimaryItemAttribute == StorageItemTypes.File)
 													renamed.FileExtension = Path.GetExtension(newPath);
+
+												amazonMetadataService.Value.UpdatePath(oldPath, renamed.FileFRN, newPath);
 
 												foreach (var adsItem in filesAndFolders.OfType<AlternateStreamItem>().Where(x => x.MainStreamPath.Equals(oldPath, StringComparison.OrdinalIgnoreCase)))
 													adsItem.ItemPath = $"{newPath}:{adsItem.ItemNameRaw}";

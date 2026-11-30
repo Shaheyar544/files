@@ -299,6 +299,16 @@
 										x:Name="SetCurrentColumnsAsDefaultMenuFlyoutItem"
 										Click="SetDetailsColumnsAsDefault_Click"
 										Text="{helpers:ResourceString Name=SetAsDefault}" />
+
+									<MenuFlyoutSeparator />
+
+									<!--  Google Sheets Sync  -->
+									<MenuFlyoutItem
+										Click="SyncGoogleSheet_Click"
+										Text="{helpers:ResourceString Name=SyncGoogleSheetNow}" />
+									<MenuFlyoutItem
+										Click="PullGoogleSheet_Click"
+										Text="{helpers:ResourceString Name=PullFromGoogleSheet}" />
 								</MenuFlyout>
 							</Grid.ContextFlyout>
 
@@ -475,6 +485,509 @@
 											</TextBox.Resources>
 										</TextBox>
 
+									</Grid>
+
+									<!--  Amazon Delivery Date  -->
+									<Grid
+										x:Name="ItemDeliveryDateGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.DeliveryDate"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="DeliveryDate"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.DeliveryDateColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											x:Name="DeliveryDateBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="DeliveryDateTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonDeliveryDateText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonDeliveryDateText, Mode=OneWay}" />
+										</Border>
+										<FontIcon
+											x:Name="DeliveryDateEditIcon"
+											Grid.Column="1"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<Grid
+											x:Name="DeliveryDateEditorGrid"
+											Grid.ColumnSpan="2"
+											ColumnSpacing="2"
+											Visibility="Collapsed">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="*" />
+												<ColumnDefinition Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<TextBox
+												x:Name="DeliveryDateTextBox"
+												Height="26"
+												MinHeight="26"
+												Padding="6,3"
+												VerticalAlignment="Center"
+												FontSize="12"
+												KeyDown="AmazonEditorTextBox_KeyDown"
+												LostFocus="AmazonEditorTextBox_LostFocus"
+												PlaceholderText="YYYY-MM-DD"
+												Tag="DeliveryDate" />
+											<Button
+												x:Name="DeliveryDateCalendarButton"
+												Grid.Column="1"
+												Width="26"
+												Height="26"
+												Padding="0"
+												VerticalAlignment="Center"
+												Click="AmazonCalendarButton_Click"
+												Tag="DeliveryDate"
+												ToolTipService.ToolTip="{helpers:ResourceString Name=DeliveryDate}">
+												<FontIcon FontSize="12" Glyph="&#xE787;" />
+											</Button>
+										</Grid>
+									</Grid>
+
+									<!--  Amazon Return Date  -->
+									<Grid
+										x:Name="ItemReturnDateGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.ReturnDate"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="ReturnDate"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.ReturnDateColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											x:Name="ReturnDateBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="ReturnDateTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonReturnDateText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonReturnDateText, Mode=OneWay}" />
+										</Border>
+										<FontIcon
+											x:Name="ReturnDateEditIcon"
+											Grid.Column="1"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<Grid
+											x:Name="ReturnDateEditorGrid"
+											Grid.ColumnSpan="2"
+											ColumnSpacing="2"
+											Visibility="Collapsed">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="*" />
+												<ColumnDefinition Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<TextBox
+												x:Name="ReturnDateTextBox"
+												Height="26"
+												MinHeight="26"
+												Padding="6,3"
+												VerticalAlignment="Center"
+												FontSize="12"
+												KeyDown="AmazonEditorTextBox_KeyDown"
+												LostFocus="AmazonEditorTextBox_LostFocus"
+												PlaceholderText="YYYY-MM-DD"
+												Tag="ReturnDate" />
+											<Button
+												x:Name="ReturnDateCalendarButton"
+												Grid.Column="1"
+												Width="26"
+												Height="26"
+												Padding="0"
+												VerticalAlignment="Center"
+												Click="AmazonCalendarButton_Click"
+												Tag="ReturnDate"
+												ToolTipService.ToolTip="{helpers:ResourceString Name=ReturnDate}">
+												<FontIcon FontSize="12" Glyph="&#xE787;" />
+											</Button>
+										</Grid>
+									</Grid>
+
+									<!--  Amazon Expected RR Date (Return Date + 30 Days + Counter)  -->
+									<Grid
+										x:Name="ItemExpectedRrDateGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.ExpectedRrDate"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										Tag="ExpectedRrDate"
+										Visibility="{Binding Path=ColumnsViewModel.ExpectedRrDateColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Border
+											x:Name="ExpectedRrDateBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="ExpectedRrDateTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonExpectedRrDateText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonExpectedRrDateText, Mode=OneWay}" />
+										</Border>
+									</Grid>
+
+									<!--  Amazon Account Balance  -->
+									<Grid
+										x:Name="ItemAccountBalanceGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.AccountBalance"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="AccountBalance"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.AccountBalanceColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											x:Name="AccountBalanceBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="AccountBalanceTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonAccountBalanceText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonAccountBalanceText, Mode=OneWay}" />
+										</Border>
+										<FontIcon
+											x:Name="AccountBalanceEditIcon"
+											Grid.Column="1"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<TextBox
+											x:Name="AccountBalanceTextBox"
+											Grid.ColumnSpan="2"
+											Height="26"
+											MinHeight="26"
+											Padding="6,3"
+											VerticalAlignment="Center"
+											FontSize="12"
+											InputScope="Number"
+											KeyDown="AmazonEditorTextBox_KeyDown"
+											LostFocus="AmazonEditorTextBox_LostFocus"
+											PlaceholderText="0.00"
+											Tag="AccountBalance"
+											Visibility="Collapsed" />
+									</Grid>
+
+									<!--  Amazon Account Status  -->
+									<Grid
+										x:Name="ItemAccountStatusGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.AccountStatus"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="AccountStatus"
+										Tapped="AmazonDropdownCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.AccountStatusColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											x:Name="AccountStatusBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="AccountStatusTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonAccountStatusText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonAccountStatusText, Mode=OneWay}" />
+										</Border>
+										<FontIcon
+											x:Name="AccountStatusEditIcon"
+											Grid.Column="1"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70D;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+									</Grid>
+
+									<!--  Amazon Country  -->
+									<Grid
+										x:Name="ItemCountryGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.Country"
+										Background="Transparent"
+										DataContextChanged="AmazonBadgeCell_DataContextChanged"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="Country"
+										Tapped="AmazonDropdownCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.CountryColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											x:Name="CountryBadge"
+											HorizontalAlignment="Left"
+											VerticalAlignment="Center"
+											CornerRadius="4"
+											Padding="0">
+											<TextBlock
+												x:Name="CountryTextBlock"
+												Style="{StaticResource ColumnContentTextBlock}"
+												Text="{x:Bind AmazonCountryText, Mode=OneWay}"
+												ToolTipService.ToolTip="{x:Bind AmazonCountryText, Mode=OneWay}" />
+										</Border>
+										<FontIcon
+											x:Name="CountryEditIcon"
+											Grid.Column="1"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70D;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+									</Grid>
+
+									<!--  Amazon Email  -->
+									<Grid
+										x:Name="ItemEmailGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.Email"
+										Background="Transparent"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="Email"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.EmailColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											x:Name="EmailTextBlock"
+											Style="{StaticResource ColumnContentTextBlock}"
+											Text="{x:Bind AmazonEmailText, Mode=OneWay}"
+											ToolTipService.ToolTip="{x:Bind AmazonEmailText, Mode=OneWay}" />
+										<Button
+											x:Name="EmailCopyButton"
+											Grid.Column="1"
+											Width="22"
+											Height="22"
+											Margin="2,0,0,0"
+											Padding="0"
+											VerticalAlignment="Center"
+											Click="AmazonCopyButton_Click"
+											Tag="Email"
+											ToolTipService.ToolTip="{helpers:ResourceString Name=Copy}"
+											Visibility="Collapsed">
+											<FontIcon FontSize="11" Glyph="&#xE8C8;" />
+										</Button>
+										<FontIcon
+											x:Name="EmailEditIcon"
+											Grid.Column="2"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<TextBox
+											x:Name="EmailTextBox"
+											Grid.ColumnSpan="3"
+											Height="26"
+											MinHeight="26"
+											Padding="6,3"
+											VerticalAlignment="Center"
+											FontSize="12"
+											InputScope="EmailSmtpAddress"
+											KeyDown="AmazonEditorTextBox_KeyDown"
+											LostFocus="AmazonEditorTextBox_LostFocus"
+											PlaceholderText="email@example.com"
+											Tag="Email"
+											Visibility="Collapsed" />
+									</Grid>
+
+									<!--  Amazon Password  -->
+									<Grid
+										x:Name="ItemPasswordGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.Password"
+										Background="Transparent"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="Password"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.PasswordColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											x:Name="PasswordTextBlock"
+											Style="{StaticResource ColumnContentTextBlock}"
+											Text="{x:Bind AmazonPasswordText, Mode=OneWay}"
+											ToolTipService.ToolTip="{x:Bind AmazonPasswordText, Mode=OneWay}" />
+										<Button
+											x:Name="PasswordCopyButton"
+											Grid.Column="1"
+											Width="22"
+											Height="22"
+											Margin="2,0,0,0"
+											Padding="0"
+											VerticalAlignment="Center"
+											Click="AmazonCopyButton_Click"
+											Tag="Password"
+											ToolTipService.ToolTip="{helpers:ResourceString Name=Copy}"
+											Visibility="Collapsed">
+											<FontIcon FontSize="11" Glyph="&#xE8C8;" />
+										</Button>
+										<FontIcon
+											x:Name="PasswordEditIcon"
+											Grid.Column="2"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<TextBox
+											x:Name="PasswordTextBox"
+											Grid.ColumnSpan="3"
+											Height="26"
+											MinHeight="26"
+											Padding="6,3"
+											VerticalAlignment="Center"
+											FontSize="12"
+											KeyDown="AmazonEditorTextBox_KeyDown"
+											LostFocus="AmazonEditorTextBox_LostFocus"
+											PlaceholderText="{helpers:ResourceString Name=Password}"
+											Tag="Password"
+											Visibility="Collapsed" />
+									</Grid>
+
+									<!--  Amazon Master Recovery Email  -->
+									<Grid
+										x:Name="ItemMasterRecoveryEmailGrid"
+										Padding="10,0,6,0"
+										HorizontalAlignment="Stretch"
+										VerticalAlignment="Center"
+										ext:DetailsLayoutColumnExtensions.Id="Files.Amazon.MasterRecoveryEmail"
+										Background="Transparent"
+										DoubleTapped="AmazonCell_DoubleTapped"
+										PointerEntered="AmazonCell_PointerEntered"
+										PointerExited="AmazonCell_PointerExited"
+										Tag="MasterRecoveryEmail"
+										Tapped="AmazonCell_Tapped"
+										Visibility="{Binding Path=ColumnsViewModel.MasterRecoveryEmailColumn.Visibility, ElementName=PageRoot, Mode=OneWay}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											x:Name="MasterRecoveryEmailTextBlock"
+											Style="{StaticResource ColumnContentTextBlock}"
+											Text="{x:Bind AmazonMasterRecoveryEmailText, Mode=OneWay}"
+											ToolTipService.ToolTip="{x:Bind AmazonMasterRecoveryEmailText, Mode=OneWay}" />
+										<Button
+											x:Name="MasterRecoveryEmailCopyButton"
+											Grid.Column="1"
+											Width="22"
+											Height="22"
+											Margin="2,0,0,0"
+											Padding="0"
+											VerticalAlignment="Center"
+											Click="AmazonCopyButton_Click"
+											Tag="MasterRecoveryEmail"
+											ToolTipService.ToolTip="{helpers:ResourceString Name=Copy}"
+											Visibility="Collapsed">
+											<FontIcon FontSize="11" Glyph="&#xE8C8;" />
+										</Button>
+										<FontIcon
+											x:Name="MasterRecoveryEmailEditIcon"
+											Grid.Column="2"
+											Margin="4,0,0,0"
+											VerticalAlignment="Center"
+											FontSize="11"
+											Glyph="&#xE70F;"
+											Opacity="0.6"
+											Visibility="Collapsed" />
+										<TextBox
+											x:Name="MasterRecoveryEmailTextBox"
+											Grid.ColumnSpan="3"
+											Height="26"
+											MinHeight="26"
+											Padding="6,3"
+											VerticalAlignment="Center"
+											FontSize="12"
+											InputScope="EmailSmtpAddress"
+											KeyDown="AmazonEditorTextBox_KeyDown"
+											LostFocus="AmazonEditorTextBox_LostFocus"
+											PlaceholderText="recovery@example.com"
+											Tag="MasterRecoveryEmail"
+											Visibility="Collapsed" />
 									</Grid>
 
 									<!--  Item Git Status  -->

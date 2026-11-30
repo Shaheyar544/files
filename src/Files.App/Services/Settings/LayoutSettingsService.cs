@@ -319,6 +319,180 @@ namespace Files.App.Services.Settings
 			set => Set(value);
 		}
 
+		public bool ShowDeliveryDateColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowReturnDateColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowAccountBalanceColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowExpectedRrDateColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowAccountStatusColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowCountryColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowEmailColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowPasswordColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public bool ShowMasterRecoveryEmailColumn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public double DeliveryDateColumnWidth
+		{
+			get => Get(130d);
+			set
+			{
+				if (ShowDeliveryDateColumn)
+					Set(value);
+			}
+		}
+
+		public double ReturnDateColumnWidth
+		{
+			get => Get(130d);
+			set
+			{
+				if (ShowReturnDateColumn)
+					Set(value);
+			}
+		}
+
+		public double ExpectedRrDateColumnWidth
+		{
+			get => Get(180d);
+			set
+			{
+				if (ShowExpectedRrDateColumn)
+					Set(value);
+			}
+		}
+
+		public double AccountBalanceColumnWidth
+		{
+			get => Get(130d);
+			set
+			{
+				if (ShowAccountBalanceColumn)
+					Set(value);
+			}
+		}
+
+		public double AccountStatusColumnWidth
+		{
+			get => Get(175d);
+			set
+			{
+				if (ShowAccountStatusColumn)
+					Set(value);
+			}
+		}
+
+		public double CountryColumnWidth
+		{
+			get => Get(95d);
+			set
+			{
+				if (ShowCountryColumn)
+					Set(value);
+			}
+		}
+
+		public double EmailColumnWidth
+		{
+			get => Get(190d);
+			set
+			{
+				if (ShowEmailColumn)
+					Set(value);
+			}
+		}
+
+		public double PasswordColumnWidth
+		{
+			get => Get(140d);
+			set
+			{
+				if (ShowPasswordColumn)
+					Set(value);
+			}
+		}
+
+		public double MasterRecoveryEmailColumnWidth
+		{
+			get => Get(200d);
+			set
+			{
+				if (ShowMasterRecoveryEmailColumn)
+					Set(value);
+			}
+		}
+
+		public bool HighlightUpcomingAmazonReturn
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
+		public int AmazonReturnHighlightDays
+		{
+			get => Get(3);
+			set => Set(value);
+		}
+
+		public string AmazonSheetWebhookUrl
+		{
+			get => Get(string.Empty) ?? string.Empty;
+			set => Set(value ?? string.Empty);
+		}
+
+		public string AmazonSheetSecret
+		{
+			get => Get(string.Empty) ?? string.Empty;
+			set => Set(value ?? string.Empty);
+		}
+
+		public bool AmazonSheetAutoSync
+		{
+			get => Get(true);
+			set => Set(value);
+		}
+
 		public bool AutoSizeColumnsInDetailsLayout
 		{
 			get => Get(false);

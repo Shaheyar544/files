@@ -130,6 +130,52 @@ namespace Files.App.Data.Contracts
 		/// </summary>
 		bool ShowSyncStatusColumn { get; set; }
 
+		bool ShowDeliveryDateColumn { get; set; }
+
+		bool ShowReturnDateColumn { get; set; }
+
+		bool ShowAccountBalanceColumn { get; set; }
+
+		bool ShowExpectedRrDateColumn { get; set; }
+
+		bool ShowAccountStatusColumn { get; set; }
+
+		bool ShowCountryColumn { get; set; }
+
+		bool ShowEmailColumn { get; set; }
+
+		bool ShowPasswordColumn { get; set; }
+
+		bool ShowMasterRecoveryEmailColumn { get; set; }
+
+		double DeliveryDateColumnWidth { get; set; }
+
+		double ReturnDateColumnWidth { get; set; }
+
+		double ExpectedRrDateColumnWidth { get; set; }
+
+		double AccountBalanceColumnWidth { get; set; }
+
+		double AccountStatusColumnWidth { get; set; }
+
+		double CountryColumnWidth { get; set; }
+
+		double EmailColumnWidth { get; set; }
+
+		double PasswordColumnWidth { get; set; }
+
+		double MasterRecoveryEmailColumnWidth { get; set; }
+
+		bool HighlightUpcomingAmazonReturn { get; set; }
+
+		int AmazonReturnHighlightDays { get; set; }
+
+		string AmazonSheetWebhookUrl { get; set; }
+
+		string AmazonSheetSecret { get; set; }
+
+		bool AmazonSheetAutoSync { get; set; }
+
 		/// <summary>
 		/// Gets or sets a value indicating the width of the git status column
 		/// </summary>

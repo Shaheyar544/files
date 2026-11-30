@@ -73,6 +73,24 @@ namespace Files.App.Utils
 		ByteSizeLib.ByteSize SpaceUsed { get; set; }
 		string SyncStatusString { get; }
 		CloudDriveSyncStatusUI SyncStatusUI { get; set; }
+		DateTimeOffset? AmazonDeliveryDate { get; set; }
+		DateTimeOffset? AmazonReturnDate { get; set; }
+		DateTimeOffset? AmazonExpectedRrDate { get; }
+		decimal? AmazonAccountBalance { get; set; }
+		string? AmazonAccountStatus { get; set; }
+		string? AmazonCountry { get; set; }
+		string? AmazonEmail { get; set; }
+		string? AmazonPassword { get; set; }
+		string? AmazonMasterRecoveryEmail { get; set; }
+		string AmazonDeliveryDateText { get; }
+		string AmazonReturnDateText { get; }
+		string AmazonExpectedRrDateText { get; }
+		string AmazonAccountBalanceText { get; }
+		string AmazonAccountStatusText { get; }
+		string AmazonCountryText { get; }
+		string AmazonEmailText { get; }
+		string AmazonPasswordText { get; }
+		string AmazonMasterRecoveryEmailText { get; }
 
 		string ToString();
 		void UpdateContainsFilesFolders();

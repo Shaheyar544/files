@@ -13,6 +13,15 @@ namespace Files.App.Data.Items
 	{
 		public const string Icon = "Icon";
 		public const string Name = "System.ItemNameDisplay";
+		public const string DeliveryDate = "Files.Amazon.DeliveryDate";
+		public const string ReturnDate = "Files.Amazon.ReturnDate";
+		public const string ExpectedRrDate = "Files.Amazon.ExpectedRrDate";
+		public const string AccountBalance = "Files.Amazon.AccountBalance";
+		public const string AccountStatus = "Files.Amazon.AccountStatus";
+		public const string Country = "Files.Amazon.Country";
+		public const string Email = "Files.Amazon.Email";
+		public const string Password = "Files.Amazon.Password";
+		public const string MasterRecoveryEmail = "Files.Amazon.MasterRecoveryEmail";
 		public const string GitStatus = "Files.Git.Status";
 		public const string GitLastCommitDate = "Files.Git.LastCommitDate";
 		public const string GitLastCommitMessage = "Files.Git.LastCommitMessage";

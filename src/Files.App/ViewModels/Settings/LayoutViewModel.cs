@@ -427,6 +427,213 @@ namespace Files.App.ViewModels.Settings
 			}
 		}
 
+		public bool ShowDeliveryDateColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowReturnDateColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowReturnDateColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowReturnDateColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowReturnDateColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowAccountBalanceColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowExpectedRrDateColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowAccountStatusColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowCountryColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowCountryColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowCountryColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowCountryColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowEmailColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowEmailColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowEmailColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowEmailColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowPasswordColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowPasswordColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowPasswordColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowPasswordColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool ShowMasterRecoveryEmailColumn
+		{
+			get => UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn)
+				{
+					UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public string AmazonSheetWebhookUrl
+		{
+			get => UserSettingsService.LayoutSettingsService.AmazonSheetWebhookUrl;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.AmazonSheetWebhookUrl)
+				{
+					UserSettingsService.LayoutSettingsService.AmazonSheetWebhookUrl = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public string AmazonSheetSecret
+		{
+			get => UserSettingsService.LayoutSettingsService.AmazonSheetSecret;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.AmazonSheetSecret)
+				{
+					UserSettingsService.LayoutSettingsService.AmazonSheetSecret = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		public bool AmazonSheetAutoSync
+		{
+			get => UserSettingsService.LayoutSettingsService.AmazonSheetAutoSync;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.AmazonSheetAutoSync)
+				{
+					UserSettingsService.LayoutSettingsService.AmazonSheetAutoSync = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
+		private string _AmazonSyncStatusMessage = string.Empty;
+		public string AmazonSyncStatusMessage
+		{
+			get => _AmazonSyncStatusMessage;
+			set => SetProperty(ref _AmazonSyncStatusMessage, value);
+		}
+
+		[RelayCommand]
+		private async Task SyncAmazonSheetNowAsync()
+		{
+			var service = Ioc.Default.GetRequiredService<IAmazonAccountMetadataService>();
+			AmazonSyncStatusMessage = "Syncing with Google Sheet...";
+			var (_, message) = await service.SyncWithGoogleSheetAsync();
+			AmazonSyncStatusMessage = message;
+		}
+
+		[RelayCommand]
+		private async Task PullAmazonSheetAsync()
+		{
+			var service = Ioc.Default.GetRequiredService<IAmazonAccountMetadataService>();
+			AmazonSyncStatusMessage = "Pulling from Google Sheet...";
+			var (_, message) = await service.PullFromGoogleSheetAsync();
+			AmazonSyncStatusMessage = message;
+		}
+
+		public bool HighlightUpcomingAmazonReturn
+		{
+			get => UserSettingsService.LayoutSettingsService.HighlightUpcomingAmazonReturn;
+			set
+			{
+				if (value != UserSettingsService.LayoutSettingsService.HighlightUpcomingAmazonReturn)
+				{
+					UserSettingsService.LayoutSettingsService.HighlightUpcomingAmazonReturn = value;
+
+					OnPropertyChanged();
+				}
+			}
+		}
+
 		private bool _ShowAdaptiveDisabledTeachingTip;
 		public bool ShowAdaptiveDisabledTeachingTip
 		{

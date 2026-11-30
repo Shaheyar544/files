@@ -10,6 +10,15 @@ namespace Files.App.Data.Models
 		[
 			nameof(IconColumn),
 			nameof(NameColumn),
+			nameof(DeliveryDateColumn),
+			nameof(ReturnDateColumn),
+			nameof(ExpectedRrDateColumn),
+			nameof(AccountBalanceColumn),
+			nameof(AccountStatusColumn),
+			nameof(CountryColumn),
+			nameof(EmailColumn),
+			nameof(PasswordColumn),
+			nameof(MasterRecoveryEmailColumn),
 			nameof(GitStatusColumn),
 			nameof(TagColumn),
 			nameof(SizeColumn),
@@ -45,6 +54,33 @@ namespace Files.App.Data.Models
 
 		[RegistryIgnore, JsonIgnore]
 		public DetailsLayoutColumnItem NameColumn => _columns[DetailsLayoutColumnIds.Name];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem DeliveryDateColumn => _columns[DetailsLayoutColumnIds.DeliveryDate];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem ReturnDateColumn => _columns[DetailsLayoutColumnIds.ReturnDate];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem ExpectedRrDateColumn => _columns[DetailsLayoutColumnIds.ExpectedRrDate];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem AccountBalanceColumn => _columns[DetailsLayoutColumnIds.AccountBalance];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem AccountStatusColumn => _columns[DetailsLayoutColumnIds.AccountStatus];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem CountryColumn => _columns[DetailsLayoutColumnIds.Country];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem EmailColumn => _columns[DetailsLayoutColumnIds.Email];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem PasswordColumn => _columns[DetailsLayoutColumnIds.Password];
+
+		[RegistryIgnore, JsonIgnore]
+		public DetailsLayoutColumnItem MasterRecoveryEmailColumn => _columns[DetailsLayoutColumnIds.MasterRecoveryEmail];
 
 		[RegistryIgnore, JsonIgnore]
 		public DetailsLayoutColumnItem GitStatusColumn => _columns[DetailsLayoutColumnIds.GitStatus];

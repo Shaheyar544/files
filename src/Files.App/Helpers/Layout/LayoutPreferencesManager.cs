@@ -405,6 +405,15 @@ namespace Files.App.Helpers
 			UserSettingsService.LayoutSettingsService.ShowPathColumn = !columns.PathColumn.UserCollapsed;
 			UserSettingsService.LayoutSettingsService.ShowOriginalPathColumn = !columns.OriginalPathColumn.UserCollapsed;
 			UserSettingsService.LayoutSettingsService.ShowSyncStatusColumn = !columns.StatusColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn = !columns.DeliveryDateColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowReturnDateColumn = !columns.ReturnDateColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn = !columns.ExpectedRrDateColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn = !columns.AccountBalanceColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn = !columns.AccountStatusColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowCountryColumn = !columns.CountryColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowEmailColumn = !columns.EmailColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowPasswordColumn = !columns.PasswordColumn.UserCollapsed;
+			UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn = !columns.MasterRecoveryEmailColumn.UserCollapsed;
 
 			UserSettingsService.LayoutSettingsService.NameColumnWidth = columns.NameColumn.UserLengthPixels;
 			UserSettingsService.LayoutSettingsService.DateModifiedColumnWidth = columns.DateModifiedColumn.UserLengthPixels;
@@ -421,6 +430,15 @@ namespace Files.App.Helpers
 			UserSettingsService.LayoutSettingsService.PathColumnWidth = columns.PathColumn.UserLengthPixels;
 			UserSettingsService.LayoutSettingsService.OriginalPathColumnWidth = columns.OriginalPathColumn.UserLengthPixels;
 			UserSettingsService.LayoutSettingsService.SyncStatusColumnWidth = columns.StatusColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.DeliveryDateColumnWidth = columns.DeliveryDateColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.ReturnDateColumnWidth = columns.ReturnDateColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.ExpectedRrDateColumnWidth = columns.ExpectedRrDateColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.AccountBalanceColumnWidth = columns.AccountBalanceColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.AccountStatusColumnWidth = columns.AccountStatusColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.CountryColumnWidth = columns.CountryColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.EmailColumnWidth = columns.EmailColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.PasswordColumnWidth = columns.PasswordColumn.UserLengthPixels;
+			UserSettingsService.LayoutSettingsService.MasterRecoveryEmailColumnWidth = columns.MasterRecoveryEmailColumn.UserLengthPixels;
 
 			UserSettingsService.LayoutSettingsService.ColumnOrder = [.. columns.ColumnOrder];
 			UserSettingsService.LayoutSettingsService.DefaultPropertyColumns = GetDefaultPropertyColumns(columns);
@@ -540,6 +558,51 @@ namespace Files.App.Helpers
 				{
 					UserSettingsService.LayoutSettingsService.ShowSyncStatusColumn = !preferencesItem.ColumnsViewModel.StatusColumn.UserCollapsed;
 					UserSettingsService.LayoutSettingsService.SyncStatusColumnWidth = preferencesItem.ColumnsViewModel.StatusColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.DeliveryDateColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowDeliveryDateColumn = !preferencesItem.ColumnsViewModel.DeliveryDateColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.DeliveryDateColumnWidth = preferencesItem.ColumnsViewModel.DeliveryDateColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.ReturnDateColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowReturnDateColumn = !preferencesItem.ColumnsViewModel.ReturnDateColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.ReturnDateColumnWidth = preferencesItem.ColumnsViewModel.ReturnDateColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.AccountBalanceColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowAccountBalanceColumn = !preferencesItem.ColumnsViewModel.AccountBalanceColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.AccountBalanceColumnWidth = preferencesItem.ColumnsViewModel.AccountBalanceColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.ExpectedRrDateColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowExpectedRrDateColumn = !preferencesItem.ColumnsViewModel.ExpectedRrDateColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.ExpectedRrDateColumnWidth = preferencesItem.ColumnsViewModel.ExpectedRrDateColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.AccountStatusColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowAccountStatusColumn = !preferencesItem.ColumnsViewModel.AccountStatusColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.AccountStatusColumnWidth = preferencesItem.ColumnsViewModel.AccountStatusColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.CountryColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowCountryColumn = !preferencesItem.ColumnsViewModel.CountryColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.CountryColumnWidth = preferencesItem.ColumnsViewModel.CountryColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.EmailColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowEmailColumn = !preferencesItem.ColumnsViewModel.EmailColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.EmailColumnWidth = preferencesItem.ColumnsViewModel.EmailColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.PasswordColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowPasswordColumn = !preferencesItem.ColumnsViewModel.PasswordColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.PasswordColumnWidth = preferencesItem.ColumnsViewModel.PasswordColumn.UserLengthPixels;
+				}
+				if (!preferencesItem.ColumnsViewModel.MasterRecoveryEmailColumn.IsHidden)
+				{
+					UserSettingsService.LayoutSettingsService.ShowMasterRecoveryEmailColumn = !preferencesItem.ColumnsViewModel.MasterRecoveryEmailColumn.UserCollapsed;
+					UserSettingsService.LayoutSettingsService.MasterRecoveryEmailColumnWidth = preferencesItem.ColumnsViewModel.MasterRecoveryEmailColumn.UserLengthPixels;
 				}
 			}
 		}

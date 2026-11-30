@@ -972,6 +972,7 @@ namespace Files.App.Utils.Storage
 		private static void UpdateFileTagsDb(ShellFileOperations2.ShellFileOpEventArgs e, string operationType)
 		{
 			var dbInstance = FileTagsHelper.GetDbInstance();
+			var amazonMetadata = Ioc.Default.GetService<IAmazonAccountMetadataService>();
 			if (e.Result.Succeeded && e.SourceItem.GetParsingPath() is { } sourcePath)
 			{
 				var destPath = e.DestFolder.GetParsingPath();
@@ -986,6 +987,7 @@ namespace Files.App.Utils.Storage
 				if (destination is null)
 				{
 					dbInstance.SetTags(sourcePath, null, []); // remove tag from deleted files
+					amazonMetadata?.UpdatePath(sourcePath, null, null);
 				}
 				else
 				{
@@ -994,8 +996,10 @@ namespace Files.App.Utils.Storage
 						if (operationType == "copy")
 						{
 							var tag = dbInstance.GetTags(sourcePath, null);
+							var destFrn = FileTagsHelper.GetFileFRN(destination);
 
-							dbInstance.SetTags(destination, FileTagsHelper.GetFileFRN(destination), tag); // copy tag to new files
+							dbInstance.SetTags(destination, destFrn, tag); // copy tag to new files
+							amazonMetadata?.CopyMetadata(sourcePath, destination, destFrn);
 							using var si = new ShellItem(destination);
 							if (si.IsFolder) // File tag is not copied automatically for folders
 							{
@@ -1004,12 +1008,23 @@ namespace Files.App.Utils.Storage
 						}
 						else
 						{
-							dbInstance.UpdateTag(sourcePath, FileTagsHelper.GetFileFRN(destination), destination); // move tag to new files
+							var destFrn = FileTagsHelper.GetFileFRN(destination);
+							dbInstance.UpdateTag(sourcePath, destFrn, destination); // move tag to new files
+							amazonMetadata?.UpdatePath(sourcePath, destFrn, destination);
 						}
 					}, App.Logger);
 				}
 				if (e.Result == HRESULT.COPYENGINE_S_DONT_PROCESS_CHILDREN) // child items not processed, update manually
 				{
+					if (operationType == "copy")
+					{
+						amazonMetadata?.CopyMetadata(sourcePath, destination!, FileTagsHelper.GetFileFRN(destination!));
+					}
+					else
+					{
+						amazonMetadata?.UpdatePath(sourcePath, destination is null ? null : FileTagsHelper.GetFileFRN(destination), destination);
+					}
+
 					var tags = dbInstance.GetAllUnderPath(sourcePath).ToList();
 					if (destination is null) // remove tag for items contained in the folder
 					{

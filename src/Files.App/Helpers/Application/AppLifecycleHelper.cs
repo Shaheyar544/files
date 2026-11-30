@@ -88,7 +88,7 @@ namespace Files.App.Helpers
 		public static string AppIconPath => _appIconPath.Value;
 
 		private static readonly Lazy<string> _appIconPath = new(() =>
-			SystemIO.Path.Combine(Package.Current.InstalledPath, AppEnvironment switch
+			SystemIO.Path.Combine(Package.Current.InstalledLocation.Path, AppEnvironment switch
 			{
 				AppEnvironment.Dev => Constants.AssetPaths.DevLogo,
 				AppEnvironment.SideloadPreview or AppEnvironment.StorePreview => Constants.AssetPaths.PreviewLogo,
@@ -318,6 +318,7 @@ namespace Files.App.Helpers
 					.AddSingleton<ILocalizationService, LocalizationService>()
 					.AddSingleton<ICloudDetector, CloudDetector>()
 					.AddSingleton<IFileTagsService, FileTagsService>()
+					.AddSingleton<IAmazonAccountMetadataService>(sp => new AmazonAccountMetadataService(sp.GetRequiredService<ILayoutSettingsService>()))
 					.AddSingleton<ICommandManager, CommandManager>()
 					.AddSingleton<IModifiableCommandManager, ModifiableCommandManager>()
 					.AddSingleton<IStorageService, NativeStorageLegacyService>()
