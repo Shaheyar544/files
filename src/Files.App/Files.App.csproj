@@ -1,10 +1,11 @@
-﻿<!--  Copyright (c) Files Community. Licensed under the MIT License.  -->
+<!--  Copyright (c) Files Community. Licensed under the MIT License.  -->
 <Project Sdk="Microsoft.NET.Sdk">
 
     <Sdk Name="PublishWithSatoriGC" Version="10.0.15-satori.42242472690.2" />
 
     <PropertyGroup>
         <EnableMsixTooling>true</EnableMsixTooling>
+        <UseSatoriGC>false</UseSatoriGC>
         <PublishProfile>Properties\PublishProfiles\win-$(Platform).pubxml</PublishProfile>
         <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
         <OutputType>WinExe</OutputType>
